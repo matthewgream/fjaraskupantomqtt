@@ -1,0 +1,16 @@
+[Unit]
+Description=fjaraskupantomqtt - a Fjäråskupan cooker hood (Bluetooth) to MQTT and back
+After=network-online.target mosquitto.service bluetooth.service
+Wants=network-online.target bluetooth.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/fjaraskupantomqtt
+ExecStart=/opt/fjaraskupantomqtt/.venv/bin/python -u /opt/fjaraskupantomqtt/fjaraskupantomqtt.py --config /etc/default/fjaraskupantomqtt
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

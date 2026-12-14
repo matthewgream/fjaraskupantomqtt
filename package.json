@@ -1,0 +1,8 @@
+{
+  "name": "hood-tool",
+  "private": true,
+  "description": "hood: the huustool tool for fjaraskupantomqtt",
+  "dependencies": {
+    "mqtt": "^5.15.1"
+  }
+}

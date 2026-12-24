@@ -1,12 +1,10 @@
 # fjaraskupantomqtt
 
-> **Untested, for now (2026-12-14):** all of this has only been tried against a made-up hood, not a real one.
-
 A Fjäråskupan cooker hood to MQTT and back, over Bluetooth, the only interface it has: its fan, light, after-cooking and periodic
 venting, and its filters being full, retained, so a subscription gets its state at once and then its changes; and requests to set them.
 
-**Status:** written 2026-12-13, away from the hood: tested against a made-up one (`make check`) and the adapter's listening for real,
-but **not yet against a hood**.
+**Status:** proven against the house's hood (2026-12-24), from the house's console a few metres away (a TP-Link UB600, -78 to -94 dBm):
+its state from its adverts, its own buttons seen as they're pressed, the fan set to each of 1..8 and off, the light on and off.
 
 One of a small family of single-purpose *tomqtt bridges (yaletomqtt, plejdtomqtt, p1metertomqtt, ...) that share a config convention.
 
@@ -92,6 +90,11 @@ Python 3.11 or newer, python3-venv, and BlueZ with an adapter; the dependencies 
 **At the hood,** in this order: `make scan` (its address, how strong); `make test`, and its own buttons pressed: does each show; then
 `hood fan 1`, `hood fan off`, the light, after cooking (how long it runs, what `auto` does), venting. What to look at: the fan's
 highest speed (8 here, as the library's), whether `carbon_filter` is right, and how long a request takes (`ping`: `connected_s`).
+
+Found at the house's hood (2026-12-24): 8 is its highest speed (its own controls' top reads 8, and 1..8 each sound different); a
+request takes about 4 s (2 s while the last one's link is still open), 7 s at worst; the speed is set, not stepped (`-Luft-<n>-`), so
+`step` is ours. Not tried yet: after cooking, venting, and whether `grease_filter`'s `full` (from the first) is the hood's own light.
+The adapter was first beside metal (-94 dBm, adverts still heard): moved, -78 to -86.
 
 ## Configuration
 
